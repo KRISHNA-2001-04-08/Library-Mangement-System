@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library - Admin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #232526, #414345);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+    header {
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    a.add-btn {
+      display: inline-block;
+      background: #4caf50;
+      color: #fff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    a.add-btn:hover { background: #45a049; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      color: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #4caf50;
+      color: #fff;
+    }
+    tr:hover { background: #f1f1f1; }
+    .actions a {
+      margin: 0 5px;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #fff;
+    }
+    .edit { background: #2196f3; }
+    .delete { background: #f44336; }
+    .logout {
+      display: inline-block;
+      margin-top: 20px;
+      background: #fff;
+      color: #232526;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>👑 Admin Dashboard</header>
+  <div class="container">
+    <a href="{% url 'add_book' %}" class="add-btn">+ Add Book</a>
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+      {% for book in books %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.published_date }}</td>
+        <td class="actions">
+          <a href="{% url 'edit_book' book.id %}" class="edit">Edit</a>
+          <a href="{% url 'delete_book' book.id %}" class="delete">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+  </div>
+</body>
+</html>

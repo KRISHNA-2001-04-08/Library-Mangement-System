@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library - User</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+    header {
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    form {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      width: 60%;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      color: #0072ff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #ddd; }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: rgba(0,0,0,0.2);
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    a.logout {
+      display: inline-block;
+      margin-top: 20px;
+      background: #fff;
+      color: #0072ff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Welcome to the Library</header>
+  <div class="container">
+    <form method="get">
+      <input type="text" name="q" placeholder="Search by title or author">
+      <button type="submit">Search</button>
+    </form>
+    <ul>
+      {% for book in books %}
+        <li><b>{{ book.title }}</b> by {{ book.author }} ({{ book.published_date }})</li>
+      {% empty %}
+        <li>No books found.</li>
+      {% endfor %}
+    </ul>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+  </div>
+</body>
+</html>
