@@ -75,8 +75,12 @@ WSGI_APPLICATION = 'userproject.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'jango',     # Database name (create this in Workbench)
+        'USER': 'root',  # e.g. root
+        'PASSWORD': '1234',
+        'HOST': 'localhost',        # or 'localhost'
+        'PORT': '3306',             # default MySQL port
     }
 }
 

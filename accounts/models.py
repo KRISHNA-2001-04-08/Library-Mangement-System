@@ -10,10 +10,12 @@ class CustomUser(AbstractUser):
         return self.username
 
 class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.CharField(max_length=100)
-    description = models.TextField()
-    published_date = models.DateField()
+    title = models.CharField(max_length=200)
+    genre = models.CharField(max_length=100, null=True, blank=True)
+    
+    author = models.CharField(max_length=200)
+    year = models.IntegerField()
+
 
     def __str__(self):
-        return self.title
+        return f"{self.title} ({self.year})"

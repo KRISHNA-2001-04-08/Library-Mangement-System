@@ -18,7 +18,7 @@
       font-weight: bold;
     }
     .container {
-      max-width: 800px;
+      max-width: 900px;
       margin: 30px auto;
       background: rgba(255,255,255,0.1);
       padding: 20px;
@@ -46,16 +46,24 @@
       cursor: pointer;
     }
     button:hover { background: #ddd; }
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-    li {
-      background: rgba(0,0,0,0.2);
-      margin: 8px 0;
-      padding: 12px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      color: #000;
       border-radius: 8px;
+      overflow: hidden;
     }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #0072ff;
+      color: #fff;
+    }
+    tr:hover { background: #f1f1f1; }
     a.logout {
       display: inline-block;
       margin-top: 20px;
@@ -71,16 +79,31 @@
   <header>📚 Welcome to the Library</header>
   <div class="container">
     <form method="get">
-      <input type="text" name="q" placeholder="Search by title or author">
+      <input type="text" name="q" placeholder="Search by title, genre, or author">
       <button type="submit">Search</button>
     </form>
-    <ul>
+
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>Author</th>
+        <th>Year</th>
+      </tr>
       {% for book in books %}
-        <li><b>{{ book.title }}</b> by {{ book.author }} ({{ book.published_date }})</li>
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.genre }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.year }}</td>
+      </tr>
       {% empty %}
-        <li>No books found.</li>
+      <tr>
+        <td colspan="4">No books found.</td>
+      </tr>
       {% endfor %}
-    </ul>
+    </table>
+
     <a href="{% url 'logout' %}" class="logout">Logout</a>
   </div>
 </body>

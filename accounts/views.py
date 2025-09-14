@@ -3,6 +3,8 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .forms import SignupForm, LoginForm, BookForm
 from .models import Book
+from django.db.models import Q
+
 
 # Signup
 def signup_view(request):
@@ -38,17 +40,32 @@ def logout_view(request):
 # User Dashboard
 @login_required
 def home_view(request):
-    books = Book.objects.all()
-    query = request.GET.get("q")
+    """
+    User Home Page: Show all books in table and allow searching
+    """
+    query = request.GET.get("q")  # get search query from URL
     if query:
-        books = books.filter(title__icontains=query) | books.filter(author__icontains=query)
-    return render(request, "home.html", {"books": books})
+        # Filter books by title, genre, or author
+        books = Book.objects.filter(
+            Q(title__icontains=query) |
+            Q(genre__icontains=query) |
+            Q(author__icontains=query)
+        )
+    else:
+        books = Book.objects.all()  # Show all books if no search query
+
+    context = {
+        "books": books,
+        "query": query or ""
+    }
+    return render(request, "home.html", context)
 
 # Admin Dashboard
 @user_passes_test(lambda u: u.is_superuser)
 def admin_dashboard(request):
     books = Book.objects.all()
     return render(request, "admin_dashboard.html", {"books": books})
+
 
 # CRUD for Books
 @user_passes_test(lambda u: u.is_superuser)
@@ -63,8 +80,8 @@ def add_book(request):
     return render(request, "book_form.html", {"form": form})
 
 @user_passes_test(lambda u: u.is_superuser)
-def edit_book(request, book_id):
-    book = get_object_or_404(Book, id=book_id)
+def edit_book(request, pk):
+    book = get_object_or_404(Book, id=pk)
     if request.method == "POST":
         form = BookForm(request.POST, instance=book)
         if form.is_valid():
@@ -75,7 +92,7 @@ def edit_book(request, book_id):
     return render(request, "book_form.html", {"form": form})
 
 @user_passes_test(lambda u: u.is_superuser)
-def delete_book(request, book_id):
-    book = get_object_or_404(Book, id=book_id)
+def delete_book(request, pk):
+    book = get_object_or_404(Book, id=pk)
     book.delete()
     return redirect('admin_dashboard')

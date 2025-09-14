@@ -15,4 +15,4 @@ class LoginForm(AuthenticationForm):
 class BookForm(forms.ModelForm):
     class Meta:
         model = Book
-        fields = ['title', 'author', 'description', 'published_date']
+        fields = ["title", "genre", "author", "year"]
