@@ -1,104 +1,184 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Library - Admin</title>
+  <title>Library - Admin Dashboard</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(to right, #232526, #414345);
+      background: #f9f9f9;
       margin: 0;
-      padding: 0;
-      color: #fff;
-    }
-    header {
-      background: rgba(0,0,0,0.6);
-      padding: 15px;
-      text-align: center;
-      font-size: 22px;
-      font-weight: bold;
-    }
-    .container {
-      max-width: 900px;
-      margin: 30px auto;
-      background: rgba(255,255,255,0.05);
       padding: 20px;
-      border-radius: 12px;
+      color: #333;
     }
-    a.add-btn {
-      display: inline-block;
-      background: #4caf50;
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4CAF50;
+    }
+
+    /* Search */
+    form {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+      width: 60%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 8px 12px;
+      background: #4CAF50;
       color: #fff;
-      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    /* Add Book Button */
+    .add-book {
+      display: inline-block;
+      background: #4CAF50;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
       text-decoration: none;
-      border-radius: 6px;
       margin-bottom: 15px;
     }
-    a.add-btn:hover { background: #45a049; }
+
+    .add-book:hover {
+      background: #45a049;
+    }
+
+    /* Table */
     table {
       width: 100%;
       border-collapse: collapse;
-      background: #fff;
-      color: #000;
-      border-radius: 8px;
-      overflow: hidden;
+      margin-bottom: 20px;
     }
+
     th, td {
-      padding: 12px;
-      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      border: 1px solid #ccc;
       text-align: center;
     }
+
     th {
-      background: #4caf50;
+      background: #4CAF50;
       color: #fff;
     }
-    tr:hover { background: #f1f1f1; }
-    .actions a {
-      margin: 0 5px;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 14px;
-      color: #fff;
+
+    tr:nth-child(even) {
+      background: #f2f2f2;
     }
-    .edit { background: #2196f3; }
-    .delete { background: #f44336; }
-    .logout {
-      display: inline-block;
-      margin-top: 20px;
+
+    tr:nth-child(odd) {
       background: #fff;
-      color: #232526;
-      padding: 10px 20px;
-      border-radius: 6px;
+    }
+
+    /* Actions */
+    .action-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .edit-btn {
+      background: #2196F3;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 4px;
       text-decoration: none;
+    }
+
+    .edit-btn:hover {
+      background: #0b7dda;
+    }
+
+    .delete-btn {
+      background: #f44336;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .delete-btn:hover {
+      background: #d32f2f;
+    }
+
+    /* Logout */
+    .logout-btn {
+      display: inline-block;
+      background: #333;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .logout-btn:hover {
+      background: #000;
     }
   </style>
 </head>
 <body>
-  <header>👑 Admin Dashboard</header>
-  <div class="container">
-    <a href="{% url 'add_book' %}" class="add-btn">+ Add Book</a>
-    <table>
-      <tr>
-        <th>Title</th>
-        <th>Genre</th>
-        <th>Author</th>
-        <th>Year</th>
-        <th>Actions</th>
-      </tr>
-      {% for book in books %}
-      <tr>
-        <td>{{ book.title }}</td>
-        <td>{{ book.genre }}</td>
-        <td>{{ book.author }}</td>
-        <td>{{ book.year }}</td>
-        <td class="actions">
-          <a href="{% url 'edit_book' book.id %}" class="edit">Edit</a>
-          <a href="{% url 'delete_book' book.id %}" class="delete">Delete</a>
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-    <a href="{% url 'logout' %}" class="logout">Logout</a>
+
+  <!-- Header -->
+  <h2>👑 Admin Dashboard</h2>
+
+  <!-- Search -->
+  <form method="get">
+    <input type="text" name="q" placeholder="Search by title, author, or genre" value="{{ query }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Add Book -->
+  <div style="text-align:center;">
+    <a href="{% url 'add_book' %}" class="add-book">+ Add Book</a>
   </div>
+
+  <!-- Book Table -->
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Genre</th>
+      <th>Author</th>
+      <th>Year</th>
+      <th>Actions</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+      <td>{{ book.title }}</td>
+      <td>{{ book.genre }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.year }}</td>
+      <td>
+        <div class="action-links">
+          <a href="{% url 'edit_book' book.id %}" class="edit-btn">Edit</a>
+          <a href="{% url 'delete_book' book.id %}" class="delete-btn">Delete</a>
+        </div>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">No books found.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- Logout -->
+  <div style="text-align:center;">
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+  </div>
+
 </body>
 </html>

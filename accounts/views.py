@@ -19,23 +19,44 @@ def signup_view(request):
     return render(request, "signup.html", {"form": form})
 
 # Login
+from django.shortcuts import redirect
+from django.contrib.auth import login
+from .forms import LoginForm
+from django.contrib import messages
+
+
+
+
 def login_view(request):
     if request.method == "POST":
         form = LoginForm(data=request.POST)
         if form.is_valid():
             user = form.get_user()
             login(request, user)
+
+            # check if "next" is in the URL
+            next_url = request.GET.get("next")
+            if next_url:
+                return redirect(next_url)
+
+            # fallback: superuser → admin_dashboard, normal user → home
             if user.is_superuser:
                 return redirect('admin_dashboard')
             return redirect('home')
+        else:
+            # Invalid credentials: show warning
+            messages.error(request, "Invalid username or password")
     else:
         form = LoginForm()
     return render(request, "login.html", {"form": form})
 
-# Logout
+
+# views.py
 def logout_view(request):
     logout(request)
     return redirect('login')
+
+
 
 # User Dashboard
 @login_required
@@ -63,8 +84,16 @@ def home_view(request):
 # Admin Dashboard
 @user_passes_test(lambda u: u.is_superuser)
 def admin_dashboard(request):
-    books = Book.objects.all()
-    return render(request, "admin_dashboard.html", {"books": books})
+    query = request.GET.get('q', '')  # get search query
+    if query:
+        books = Book.objects.filter(
+            Q(title__icontains=query) |
+            Q(author__icontains=query) |
+            Q(genre__icontains=query)
+        )
+    else:
+        books = Book.objects.all()
+    return render(request, "admin_dashboard.html", {"books": books, "query": query})
 
 
 # CRUD for Books

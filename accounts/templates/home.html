@@ -1,110 +1,126 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Library - User</title>
+  <title>User Dashboard</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(to right, #00c6ff, #0072ff);
+      background: #f9f9f9;
       margin: 0;
-      padding: 0;
-      color: #fff;
-    }
-    header {
-      background: rgba(0,0,0,0.3);
-      padding: 15px;
-      text-align: center;
-      font-size: 22px;
-      font-weight: bold;
-    }
-    .container {
-      max-width: 900px;
-      margin: 30px auto;
-      background: rgba(255,255,255,0.1);
       padding: 20px;
-      border-radius: 12px;
+      color: #333;
     }
-    form {
+
+    h2 {
+      text-align: center;
       margin-bottom: 20px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-    input[type="text"] {
-      padding: 10px;
-      border-radius: 6px;
-      border: none;
-      width: 60%;
-    }
-    button {
-      padding: 10px 15px;
-      border: none;
-      border-radius: 6px;
-      background: #fff;
       color: #0072ff;
-      font-weight: bold;
+    }
+
+    /* Search bar */
+    form {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+      width: 60%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 8px 12px;
+      background: #0072ff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
       cursor: pointer;
     }
-    button:hover { background: #ddd; }
+
+    button:hover {
+      background: #005dc1;
+    }
+
+    /* Table */
     table {
       width: 100%;
       border-collapse: collapse;
-      background: #fff;
-      color: #000;
-      border-radius: 8px;
-      overflow: hidden;
+      margin: 0 auto 20px auto;
     }
+
     th, td {
-      padding: 12px;
-      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      border: 1px solid #ccc;
       text-align: center;
     }
+
     th {
       background: #0072ff;
       color: #fff;
     }
-    tr:hover { background: #f1f1f1; }
-    a.logout {
-      display: inline-block;
-      margin-top: 20px;
+
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+
+    tr:nth-child(odd) {
       background: #fff;
-      color: #0072ff;
-      padding: 10px 20px;
-      border-radius: 6px;
+    }
+
+    /* Logout button */
+    .logout-btn {
+      display: inline-block;
+      background: #0072ff;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
       text-decoration: none;
+    }
+
+    .logout-btn:hover {
+      background: #005dc1;
     }
   </style>
 </head>
 <body>
-  <header>📚 Welcome to the Library</header>
-  <div class="container">
-    <form method="get">
-      <input type="text" name="q" placeholder="Search by title, genre, or author">
-      <button type="submit">Search</button>
-    </form>
 
-    <table>
-      <tr>
-        <th>Title</th>
-        <th>Genre</th>
-        <th>Author</th>
-        <th>Year</th>
-      </tr>
-      {% for book in books %}
-      <tr>
-        <td>{{ book.title }}</td>
-        <td>{{ book.genre }}</td>
-        <td>{{ book.author }}</td>
-        <td>{{ book.year }}</td>
-      </tr>
-      {% empty %}
-      <tr>
-        <td colspan="4">No books found.</td>
-      </tr>
-      {% endfor %}
-    </table>
+  <!-- Header -->
+  <h2>📚 Welcome to the Library</h2>
 
-    <a href="{% url 'logout' %}" class="logout">Logout</a>
+  <!-- Search -->
+  <form method="get">
+    <input type="text" name="q" placeholder="Search by title, genre, or author">
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Book Table -->
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Genre</th>
+      <th>Author</th>
+      <th>Year</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+      <td>{{ book.title }}</td>
+      <td>{{ book.genre }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.year }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4">No books found.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- Logout -->
+  <div style="text-align:center;">
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
   </div>
+
 </body>
 </html>
